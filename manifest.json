@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Side-by-Side Layout for Crunchyroll",
+  "version": "1.0.0",
+  "description": "Reshapes Crunchyroll watch pages with the video player on the left, episode info below, and Next/Previous Episodes on the right.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{e7b29c4a-51d8-4f63-9a2e-84c61d0f3b15}",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Side-by-Side Layout for Crunchyroll",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "96": "icons/icon-96.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.crunchyroll.com/*",
+        "https://crunchyroll.com/*",
+        "https://beta.crunchyroll.com/*"
+      ],
+      "all_frames": false,
+      "css": ["content.css"],
+      "js": ["shared.js", "layout-detector.js", "content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

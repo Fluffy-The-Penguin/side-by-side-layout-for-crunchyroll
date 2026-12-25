@@ -1,0 +1,276 @@
+/* Crunchyroll YouTube Layout
+ * Strictly scoped to active /watch/ pages so non-watch pages are untouched.
+ */
+
+html[data-cryt-enabled="true"][data-cryt-watch="true"] {
+  --cryt-header-h: 60px;
+  --cryt-sidebar-w: var(--cryt-user-sidebar-w, 380px);
+  --cryt-gap: 24px;
+  --cryt-row-gap: 16px;
+  --cryt-pad-x: 24px;
+  --cryt-pad-top: 20px;
+  --cryt-pad-bottom: 40px;
+  --cryt-player-radius: 12px;
+  --cryt-player-max-h: max(300px, calc(100dvh - var(--cryt-header-h) - 168px));
+  --cryt-player-max-w: calc(var(--cryt-player-max-h) * 16 / 9);
+  --cryt-root-max-w: 1920px;
+}
+
+html[data-cryt-enabled="true"][data-cryt-watch="true"][data-cryt-rounded="false"] {
+  --cryt-player-radius: 0px;
+}
+
+html[data-cryt-enabled="true"][data-cryt-watch="true"][data-cryt-fit-fold="true"] {
+  --cryt-root-max-w: min(
+    1920px,
+    calc(var(--cryt-player-max-w) + var(--cryt-sidebar-w) + var(--cryt-gap) + var(--cryt-pad-x) * 2)
+  );
+}
+
+/* Main YouTube-style 2-column watch grid (left: player + info, right: next/prev sidebar) */
+html[data-cryt-enabled="true"][data-cryt-watch="true"] [data-cryt-role="root"] {
+  box-sizing: border-box !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) var(--cryt-sidebar-w) !important;
+  grid-template-rows: max-content max-content minmax(0, 1fr) !important;
+  column-gap: var(--cryt-gap) !important;
+  row-gap: var(--cryt-row-gap) !important;
+  align-items: start !important;
+  inline-size: 100% !important;
+  max-inline-size: var(--cryt-root-max-w) !important;
+  margin-inline: auto !important;
+  margin-block: 0 !important;
+  padding-inline: var(--cryt-pad-x) !important;
+  padding-block: var(--cryt-pad-top) var(--cryt-pad-bottom) !important;
+  background: transparent !important;
+}
+
+/* Single centered column when no sidebar exists (e.g. standalone movie) */
+html[data-cryt-enabled="true"][data-cryt-watch="true"] [data-cryt-role="root"][data-cryt-has-sidebar="false"] {
+  grid-template-columns: minmax(0, 1fr) !important;
+  max-inline-size: min(1440px, calc(var(--cryt-player-max-w) + var(--cryt-pad-x) * 2)) !important;
+}
+
+/* Flatten intermediate wrapper(s) without reparenting nodes or reloading iframe */
+html[data-cryt-enabled="true"][data-cryt-watch="true"] [data-cryt-role="contents"] {
+  display: contents !important;
+}
+
+/* Outer wrapper strictly around the player (when distinct from playerEl) */
+html[data-cryt-enabled="true"][data-cryt-watch="true"] [data-cryt-role="player-shell"] {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  inline-size: 100% !important;
+  max-inline-size: 100% !important;
+  block-size: auto !important;
+  min-inline-size: 0 !important;
+  min-block-size: 0 !important;
+  max-block-size: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+/* Primary 16:9 video player box */
+html[data-cryt-enabled="true"][data-cryt-watch="true"] [data-cryt-role="player"] {
+  position: relative !important;
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  inline-size: 100% !important;
+  max-inline-size: 100% !important;
+  block-size: auto !important;
+  min-inline-size: 0 !important;
+  min-block-size: 0 !important;
+  max-block-size: var(--cryt-player-max-h) !important;
+  aspect-ratio: 16 / 9 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: #000000 !important;
+  border-radius: var(--cryt-player-radius) !important;
+  overflow: clip !important;
+  align-self: start !important;
+}
+
+/* Neutralize legacy padding-bottom aspect-ratio hacks if Crunchyroll uses them */
+html[data-cryt-enabled="true"][data-cryt-watch="true"] [data-cryt-role="player"]::before,
+html[data-cryt-enabled="true"][data-cryt-watch="true"] [data-cryt-role="player-shell"]::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* Keep inner iframe/video and its exact wrapper chain filling the 16:9 player box */
+html[data-cryt-enabled="true"][data-cryt-watch="true"] [data-cryt-player-inner="true"] {
+  position: absolute !important;
+  inset: 0 !important;
+  inline-size: 100% !important;
+  block-size: 100% !important;
+  max-inline-size: 100% !important;
+  max-block-size: 100% !important;
+  min-inline-size: 0 !important;
+  min-block-size: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+html[data-cryt-enabled="true"][data-cryt-watch="true"] [data-cryt-role="player"] > iframe,
+html[data-cryt-enabled="true"][data-cryt-watch="true"] [data-cryt-role="player"] > video {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  inline-size: 100% !important;
+  block-size: 100% !important;
+  max-inline-size: 100% !important;
+  max-block-size: 100% !important;
+  border: 0 !important;
+}
+
+/* Keep inner player containers responsive inside the bounded 16:9 frame */
+html[data-cryt-enabled="true"][data-cryt-watch="true"] [data-cryt-role="player"] .video-player-placeholder,
+html[data-cryt-enabled="true"][data-cryt-watch="true"] [data-cryt-role="player"] [class*="video-player-placeholder"],
+html[data-cryt-enabled="true"][data-cryt-watch="true"] [data-cryt-role="player"] [class*="video-player-spacer"] {
+  position: absolute !important;
+  inset: 0 !important;
+  inline-size: 100% !important;
+  block-size: 100% !important;
+  max-inline-size: 100% !important;
+  max-block-size: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html[data-cryt-enabled="true"][data-cryt-watch="true"] [data-cryt-role="player"] .video-player-placeholder::before,
+html[data-cryt-enabled="true"][data-cryt-watch="true"] [data-cryt-role="player"] [class*="video-player-placeholder"]::before,
+html[data-cryt-enabled="true"][data-cryt-watch="true"] [data-cryt-role="player"] [class*="video-player-spacer"]::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* Episode info directly beneath the video player, aligned flush with player edges */
+html[data-cryt-enabled="true"][data-cryt-watch="true"] [data-cryt-role="info"] {
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+  inline-size: 100% !important;
+  max-inline-size: 100% !important;
+  min-inline-size: 0 !important;
+  margin: 0 !important;
+  padding-inline: 0 !important;
+  padding-block-start: 0 !important;
+  align-self: start !important;
+}
+
+/* Extra bottom sections (e.g. comments, more details) stack below info in column 1 */
+html[data-cryt-enabled="true"][data-cryt-watch="true"] [data-cryt-role="extra"] {
+  grid-column: 1 !important;
+  grid-row: auto !important;
+  inline-size: 100% !important;
+  max-inline-size: 100% !important;
+  min-inline-size: 0 !important;
+  margin: 0 !important;
+  padding-inline: 0 !important;
+  align-self: start !important;
+}
+
+/* Right rail (Next Episode, Previous Episode, related cards) starts flush with top of player */
+html[data-cryt-enabled="true"][data-cryt-watch="true"] [data-cryt-role="sidebar"] {
+  grid-column: 2 !important;
+  grid-row: 1 / span 12 !important;
+  inline-size: 100% !important;
+  max-inline-size: 100% !important;
+  min-inline-size: 0 !important;
+  margin: 0 !important;
+  padding-inline: 0 !important;
+  padding-block-start: 0 !important;
+  align-self: start !important;
+}
+
+html[data-cryt-enabled="true"][data-cryt-watch="true"][data-cryt-sticky="true"] [data-cryt-role="sidebar"] {
+  position: sticky !important;
+  inset-block-start: calc(var(--cryt-header-h) + var(--cryt-pad-top)) !important;
+  max-block-size: calc(100dvh - var(--cryt-header-h) - var(--cryt-pad-top) - 16px) !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+  scrollbar-gutter: stable !important;
+  scrollbar-width: thin !important;
+}
+
+/* Prevent long episode titles inside the narrower sidebar from forcing horizontal overflow */
+html[data-cryt-enabled="true"][data-cryt-watch="true"] [data-cryt-role="sidebar"] * {
+  min-inline-size: 0;
+  overflow-wrap: break-word;
+}
+
+/* Keep thumbnails crisp without overflowing the sidebar column */
+html[data-cryt-enabled="true"][data-cryt-watch="true"] [data-cryt-role="sidebar"] img {
+  max-inline-size: 100%;
+}
+
+/* Tighter comfortable proportions on smaller laptops */
+@media (max-width: 1320px) {
+  html[data-cryt-enabled="true"][data-cryt-watch="true"] {
+    --cryt-gap: 20px;
+    --cryt-pad-x: 20px;
+    --cryt-pad-top: 16px;
+    --cryt-sidebar-w: min(var(--cryt-user-sidebar-w, 380px), 340px);
+  }
+}
+
+/* Collapse gracefully to single column on narrow/split windows */
+@media (max-width: 1023px) {
+  html[data-cryt-enabled="true"][data-cryt-watch="true"] [data-cryt-role="root"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto !important;
+    max-inline-size: 100% !important;
+    padding-inline: 16px !important;
+    padding-block-start: 12px !important;
+    row-gap: 16px !important;
+  }
+
+  html[data-cryt-enabled="true"][data-cryt-watch="true"] [data-cryt-role="player"],
+  html[data-cryt-enabled="true"][data-cryt-watch="true"] [data-cryt-role="player-shell"] {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+  }
+
+  html[data-cryt-enabled="true"][data-cryt-watch="true"] [data-cryt-role="info"] {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+  }
+
+  html[data-cryt-enabled="true"][data-cryt-watch="true"] [data-cryt-role="sidebar"] {
+    position: static !important;
+    grid-column: 1 !important;
+    grid-row: 3 !important;
+    max-block-size: none !important;
+    overflow-y: visible !important;
+  }
+
+  html[data-cryt-enabled="true"][data-cryt-watch="true"] [data-cryt-role="extra"] {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+  }
+}
+
+/* Never interfere with browser fullscreen mode */
+html[data-cryt-enabled="true"][data-cryt-watch="true"]:has(:fullscreen) [data-cryt-role="root"] {
+  display: block !important;
+  max-inline-size: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+html[data-cryt-enabled="true"][data-cryt-watch="true"]:has(:fullscreen) [data-cryt-role="player"] {
+  border-radius: 0 !important;
+  max-block-size: none !important;
+  aspect-ratio: auto !important;
+  overflow: visible !important;
+}
+
+html[data-cryt-enabled="true"][data-cryt-watch="true"] [data-cryt-role="player"]:fullscreen {
+  border-radius: 0 !important;
+  max-block-size: none !important;
+  aspect-ratio: auto !important;
+  overflow: visible !important;
+}

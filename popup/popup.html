@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Side-by-Side Layout for Crunchyroll</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="header">
+      <div class="brand">
+        <img class="brand-icon" src="../icons/icon-48.png" width="32" height="32" alt="">
+        <div class="brand-text">
+          <h1 class="title">Side-by-Side Layout</h1>
+          <p class="status" id="statusText" role="status" aria-live="polite">Active</p>
+        </div>
+      </div>
+      <label class="switch" title="Toggle side-by-side layout">
+        <input id="enabled" type="checkbox" role="switch" aria-label="Enable side-by-side layout">
+        <span class="switch-track" aria-hidden="true"></span>
+      </label>
+    </header>
+
+    <div class="controls" id="controlsArea">
+      <section class="card" aria-labelledby="layoutHeading">
+        <h2 class="section-label" id="layoutHeading">Watch layout</h2>
+
+        <div class="slider-row">
+          <div class="slider-head">
+            <label class="row-title" for="sidebarWidthPx">Sidebar width</label>
+            <output class="value-pill" id="sidebarWidthValue" for="sidebarWidthPx">380px</output>
+          </div>
+          <input
+            id="sidebarWidthPx"
+            class="range-slider"
+            type="range"
+            min="300"
+            max="460"
+            step="10"
+            value="380"
+          >
+        </div>
+
+        <label class="row" for="fitAboveFold">
+          <span class="row-copy">
+            <span class="row-title">Fit title above fold</span>
+            <span class="row-desc">Keeps episode info visible below player</span>
+          </span>
+          <span class="switch switch-sm">
+            <input id="fitAboveFold" type="checkbox" role="switch">
+            <span class="switch-track" aria-hidden="true"></span>
+          </span>
+        </label>
+
+        <label class="row" for="stickySidebar">
+          <span class="row-copy">
+            <span class="row-title">Keep sidebar visible</span>
+            <span class="row-desc">Pins next &amp; previous episodes while scrolling</span>
+          </span>
+          <span class="switch switch-sm">
+            <input id="stickySidebar" type="checkbox" role="switch">
+            <span class="switch-track" aria-hidden="true"></span>
+          </span>
+        </label>
+
+        <label class="row" for="roundedPlayer">
+          <span class="row-copy">
+            <span class="row-title">Rounded player</span>
+            <span class="row-desc">Subtle rounded corners on the player</span>
+          </span>
+          <span class="switch switch-sm">
+            <input id="roundedPlayer" type="checkbox" role="switch">
+            <span class="switch-track" aria-hidden="true"></span>
+          </span>
+        </label>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <span class="hint">Applies on Crunchyroll watch pages</span>
+      <button type="button" class="reset-btn" id="resetDefaults">Reset</button>
+    </footer>
+  </main>
+
+  <script src="../shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
