@@ -141,7 +141,8 @@ https://github.com/Fluffy-The-Penguin/side-by-side-layout-for-crunchyroll
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
-| 1.0.0 | 2026-12-25 | Initial release renamed to Side-by-Side Layout for Crunchyroll; Chrome + Firefox MV3 builds, fullscreen fix, 128-char store description, zero-permission-creep local storage. | Draft |
+| 1.0.1 | 2026-12-25 | Version bump for Firefox Add-ons (AMO) public listing alongside existing self-distributed 1.0.0. | Draft |
+| 1.0.0 | 2026-12-25 | Initial release renamed to Side-by-Side Layout for Crunchyroll; Chrome + Firefox MV3 builds, fullscreen fix, 128-char store description, zero-permission-creep local storage. | Submitted (Chrome) |
 
 ## Review Notes
 
