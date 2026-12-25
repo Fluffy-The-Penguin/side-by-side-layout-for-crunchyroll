@@ -54,7 +54,7 @@ English
 | Asset | Dimensions | Status | Filename |
 |-------|-----------|--------|----------|
 | Store Icon [REQUIRED] | 128×128 PNG | ✅ Ready | `icons/icon-128.png` |
-| Screenshot 1 [REQUIRED] | 1280×800 or 640×400 | ⬜ Needs capture | Capture a live `1280×800` PNG on a watch page (avoid showing copyrighted video frames) |
+| Screenshot 1 [REQUIRED] | 1280×800 PNG | ✅ Ready | `store-assets/screenshot-1280x800.png` |
 | Screenshot 2 [RECOMMENDED] | 1280×800 or 640×400 | ⬜ Optional | Open the extension popup beside the watch page |
 | Screenshot 3 [RECOMMENDED] | 1280×800 or 640×400 | ⬜ Optional | Before vs. after comparison (`1280×800`) |
 | Small Promo Tile [RECOMMENDED] | 440×280 PNG | ✅ Ready | `store-assets/small-promo-440x280.png` |
